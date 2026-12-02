@@ -848,6 +848,14 @@ footer a{color:var(--blue);font-weight:500}
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://primeucc.com/#thanks">
         <input type="text" name="_honey" style="display:none">
+        <input type="hidden" id="f-traffic-source" name="traffic_source" value="">
+        <input type="hidden" id="f-utm-source" name="utm_source" value="">
+        <input type="hidden" id="f-utm-medium" name="utm_medium" value="">
+        <input type="hidden" id="f-utm-campaign" name="utm_campaign" value="">
+        <input type="hidden" id="f-utm-content" name="utm_content" value="">
+        <input type="hidden" id="f-ad-click-id" name="ad_click_id" value="">
+        <input type="hidden" id="f-referrer" name="referrer_url" value="">
+        <input type="hidden" id="f-landing" name="landing_page" value="">
 
         <div class="frow">
           <div>
@@ -889,6 +897,20 @@ footer a{color:var(--blue);font-weight:500}
         </div>
 
         <div class="fgroup">
+          <label for="f-hear">How did you hear about us? (Optional)</label>
+          <select id="f-hear" name="how_did_you_hear">
+            <option value="">Select one (optional)</option>
+            <option value="Google Search">Google Search</option>
+            <option value="Facebook / Instagram Ad (Meta)">Facebook / Instagram Ad (Meta)</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="DailyFunder Forum">DailyFunder Forum</option>
+            <option value="Direct Email Outreach">Direct Email Outreach</option>
+            <option value="Referral / Colleague">Referral / Colleague</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="fgroup">
           <label for="f-msg">Requirements / Notes</label>
           <textarea id="f-msg" name="message" rows="3" placeholder="Date range, raw vs. email/phone enrichment, secured party filters, or custom schema requirements..."></textarea>
         </div>
@@ -925,10 +947,73 @@ document.querySelectorAll('[data-plan]').forEach(function(btn){
   });
 });
 (function(){
+  var STORAGE_KEY='primeucc_attribution_v1';
+  function captureAttribution(){
+    var data=null;
+    try{
+      var saved=sessionStorage.getItem(STORAGE_KEY);
+      if(saved) data=JSON.parse(saved);
+    }catch(e){}
+    var params=new URLSearchParams(window.location.search||'');
+    var utmSource=params.get('utm_source')||'';
+    var utmMedium=params.get('utm_medium')||'';
+    var utmCampaign=params.get('utm_campaign')||'';
+    var utmContent=params.get('utm_content')||params.get('utm_term')||'';
+    var fbclid=params.get('fbclid')||'';
+    var gclid=params.get('gclid')||'';
+    var msclkid=params.get('msclkid')||'';
+    var lifatid=params.get('li_fat_id')||'';
+    var clickId=fbclid?('fbclid:'+fbclid):gclid?('gclid:'+gclid):lifatid?('li_fat_id:'+lifatid):msclkid?('msclkid:'+msclkid):'';
+    var ref=document.referrer||'';
+    var refHost='';
+    try{ if(ref) refHost=(new URL(ref)).hostname.replace(/^www\./,''); }catch(e){}
+    var hasFreshParams=!!(utmSource||utmMedium||utmCampaign||clickId);
+    if(!data || hasFreshParams){
+      var inferred='Direct';
+      if(fbclid) inferred='Meta Ad (fbclid)'+(utmCampaign?' - '+utmCampaign:'');
+      else if(gclid) inferred='Google Ad (gclid)'+(utmCampaign?' - '+utmCampaign:'');
+      else if(lifatid) inferred='LinkedIn Ad (li_fat_id)';
+      else if(utmSource) inferred=utmSource+(utmMedium?' / '+utmMedium:'')+(utmCampaign?' ('+utmCampaign+')':'');
+      else if(refHost && refHost.indexOf('primeucc.com')===-1) inferred='Referrer: '+refHost;
+      data={
+        traffic_source:inferred,
+        utm_source:utmSource,
+        utm_medium:utmMedium,
+        utm_campaign:utmCampaign,
+        utm_content:utmContent,
+        ad_click_id:clickId,
+        referrer_url:ref || 'Direct',
+        landing_page:window.location.href
+      };
+      try{ sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){}
+    }
+    return data;
+  }
+  function applyAttribution(){
+    var d=captureAttribution();
+    if(!d) return;
+    var map={
+      'f-traffic-source':d.traffic_source,
+      'f-utm-source':d.utm_source,
+      'f-utm-medium':d.utm_medium,
+      'f-utm-campaign':d.utm_campaign,
+      'f-utm-content':d.utm_content,
+      'f-ad-click-id':d.ad_click_id,
+      'f-referrer':d.referrer_url,
+      'f-landing':d.landing_page
+    };
+    Object.keys(map).forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.value=map[id]||'';
+    });
+  }
+  applyAttribution();
+
   var form=document.getElementById('sample');
   if(!form || !window.fetch) return;
   form.addEventListener('submit',function(e){
     e.preventDefault();
+    applyAttribution();
     var btn=form.querySelector('button[type="submit"]');
     var thx=document.getElementById('thanks');
     var orig=btn.textContent;
@@ -941,6 +1026,7 @@ document.querySelectorAll('[data-plan]').forEach(function(btn){
     }).then(function(r){ return r.json(); }).then(function(res){
       if(res && (res.success==='true' || res.success===true)){
         form.reset();
+        applyAttribution();
         thx.style.display='block';
         btn.textContent='Request Sent ✓';
         setTimeout(function(){ btn.disabled=false; btn.textContent=orig; }, 4000);
