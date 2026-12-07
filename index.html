@@ -390,8 +390,58 @@ footer{padding:36px 0;color:var(--muted);font-size:.86rem;border-top:1px solid v
 footer a{color:var(--blue);font-weight:500}
 .compliance{margin-top:16px;padding-top:16px;border-top:1px solid #f1f5f9;font-size:.78rem;color:#94a3b8;line-height:1.55}
 
+/* 72-Hour Flash Offer */
+.flash-bar{
+  background:linear-gradient(90deg,#06142e 0%,#1d4ed8 52%,#0ea5a0 100%);
+  color:#fff;font-size:.86rem;font-weight:600;padding:10px 16px;text-align:center;
+}
+.flash-bar a{
+  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+  color:#fff;
+}
+.flash-bar .f-pill{
+  background:#fbbf24;color:#06142e;padding:2px 9px;border-radius:999px;
+  font-size:.73rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+}
+.flash-bar .f-link{text-decoration:underline;text-underline-offset:3px;color:#fef08a}
+.flash-sec{padding:44px 0 8px}
+.flash-card{
+  position:relative;overflow:hidden;border-radius:20px;padding:34px 36px;color:#fff;
+  background:
+    radial-gradient(620px 320px at 95% 0%,rgba(251,191,36,.18),transparent 62%),
+    radial-gradient(520px 300px at 0% 100%,rgba(14,165,160,.22),transparent 62%),
+    linear-gradient(145deg,#06142e 0%,#0b2147 58%,#102a56 100%);
+  border:1px solid rgba(251,191,36,.42);
+  box-shadow:0 20px 50px rgba(6,20,46,.22);
+}
+.flash-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.flash-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.55);
+  color:#fde68a;padding:5px 13px;border-radius:999px;font-size:.76rem;font-weight:700;
+  letter-spacing:.3px;margin-bottom:14px;
+}
+.flash-card h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.18;font-weight:800;margin-bottom:10px;color:#fff}
+.flash-card .flash-sub{color:#cbd5e1;font-size:.96rem;margin-bottom:18px;max-width:660px}
+.flash-checks{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;font-size:.86rem;color:#e2e8f0}
+.flash-checks li{position:relative;padding-left:18px}
+.flash-checks li::before{content:"✓";position:absolute;left:0;top:0;color:#5eead4;font-weight:800}
+.flash-box{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  border-radius:16px;padding:24px;text-align:center;
+}
+.flash-price{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:6px 0 4px}
+.flash-price strong{font-size:2.7rem;font-weight:800;color:#fef08a;line-height:1}
+.flash-price s{font-size:1.15rem;color:#94a3b8;font-weight:600}
+.flash-meta{font-size:.82rem;color:#cbd5e1;margin-bottom:16px}
+.flash-meta b{color:#5eead4}
+.flash-actions{display:flex;flex-direction:column;gap:10px}
+.flash-actions .btn{width:100%}
+.flash-exp{margin-top:12px;font-size:.76rem;color:#fde68a;font-weight:600}
+
 @media(max-width:980px){
-  .hero-grid,.contact-box,.g2,.trust-grid{grid-template-columns:1fr}
+  .hero-grid,.contact-box,.g2,.trust-grid,.flash-grid{grid-template-columns:1fr}
+  .flash-checks{grid-template-columns:1fr}
   .g4,.state-groups{grid-template-columns:repeat(2,1fr)}
   .g3{grid-template-columns:1fr}
   .links a:not(.btn){display:none}
@@ -404,6 +454,14 @@ footer a{color:var(--blue);font-weight:500}
 </style>
 </head>
 <body>
+
+<div class="flash-bar">
+  <a href="#flash-offer">
+    <span class="f-pill">72-Hour Flash · 70% Off</span>
+    <span>November 2026 Top 5,000 Platinum UCC Leads — <strong>$200 Flat</strong> ($0.04/lead, reg. $675) · Ends Wed Dec 9</span>
+    <span class="f-link">View Offer →</span>
+  </a>
+</div>
 
 <header>
   <div class="wrap nav">
@@ -498,6 +556,38 @@ footer a{color:var(--blue);font-weight:500}
       <div class="term-foot">
         <span>100% Official SOS Filings · Optional Verified Phone/Email Append</span>
         <span class="mono" style="color:#5eead4">primeucc.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flash-offer" class="flash-sec">
+  <div class="wrap">
+    <div class="flash-card">
+      <div class="flash-grid">
+        <div>
+          <span class="flash-tag">⚡ 72-HOUR FLASH DROP · 70% OFF · NON-EXCLUSIVE</span>
+          <h2>November 2026 Top 5,000 Platinum UCC Pack</h2>
+          <p class="flash-sub">Our cleanest, strictly audited November 2026 non-trucking commercial UCC dataset across 19 direct-SOS states (led by NY 926, FL 893, CA 726, CT 611, CO 366, MA 282, PA 250) — 12/12 hard QA checks passed, zero blanks, zero defects.</p>
+          <ul class="flash-checks">
+            <li>100% Nov 1–30, 2026 active UCCs (4,206 Initial)</li>
+            <li>5-way unique: company, filing #, email, phone &amp; domain</li>
+            <li>100% official SOS human owner (89.7% owner address)</li>
+            <li>100% secured party name+addr (633 Hidden-Rep · 735 Stacked)</li>
+            <li>100% live HTTP-200 websites · 100% live DNS MX emails (87% corp)</li>
+            <li>1,908 Mobile · 2,555 Landline · 537 VoIP (871 both) · Avg QA 83/100</li>
+          </ul>
+        </div>
+        <div class="flash-box">
+          <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;color:#94a3b8;font-weight:700">3-Day Flash Price</div>
+          <div class="flash-price"><strong>$200</strong><s>$675</s></div>
+          <div class="flash-meta"><b>$0.04 / lead</b> · Save $475 (70% Off)<br>Instant CSV + 2-Tab Excel (.xlsx) · 46 Columns</div>
+          <div class="flash-actions">
+            <a class="btn btn-primary" href="#contact" data-plan="72-Hour Flash Offer: Nov 2026 Top 5,000 Platinum Pack ($200 — 70% Off)">Claim $200 Flash Pack</a>
+            <a class="btn btn-ghost" href="#contact" data-plan="Free 25-Row Sample — Nov 2026 Top 5,000 Platinum Pack">Request Free 25-Row Sample</a>
+          </div>
+          <div class="flash-exp">Ends Wednesday, Dec 9, 2026 at 11:59 PM EST · US ACH/Wire or PayPal</div>
+        </div>
       </div>
     </div>
   </div>
@@ -880,6 +970,8 @@ footer a{color:var(--blue);font-weight:500}
           <div>
             <label for="f-type">Selected Plan / Feed Type</label>
             <select id="f-type" name="plan_or_feed_type">
+              <option value="72-Hour Flash Offer: Nov 2026 Top 5,000 Platinum Pack ($200 — 70% Off)">72-Hour Flash Offer: Nov 2026 Top 5,000 Platinum Pack ($200 — 70% Off)</option>
+              <option value="Free 25-Row Sample — Nov 2026 Top 5,000 Platinum Pack">Free 25-Row Sample — Nov 2026 Top 5,000 Platinum Pack</option>
               <option value="All-States Daily Raw Sync ($450/mo — 20+ States)">All-States Daily Raw Sync ($450/mo — 20+ States)</option>
               <option value="Single-State Full Monthly Raw ($50 / state / month)">Single-State Full Monthly Raw ($50 / state / month)</option>
               <option value="Pay-As-You-Go Leads ($0.03 Raw / $0.05 Email / $0.08 Phone+Email)">Pay-As-You-Go Leads ($0.03 Raw / $0.05 Email / $0.08 Phone+Email)</option>
